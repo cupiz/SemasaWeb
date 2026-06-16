@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Semasa Villa - An immersive, cinematic 3D luxury villa booking experience. Explore architectural surrealism." />
+    <title>Semasa Villa | Luxury Architectural Retreat</title>
+    <script>
+      window.onerror = function(message, source, lineno, colno, error) {
+        const div = document.createElement('div');
+        div.style.position = 'fixed';
+        div.style.top = '0';
+        div.style.left = '0';
+        div.style.width = '100vw';
+        div.style.background = '#ff3b30';
+        div.style.color = 'white';
+        div.style.padding = '15px';
+        div.style.zIndex = '999999';
+        div.style.fontFamily = 'monospace';
+        div.style.fontSize = '12px';
+        div.style.whiteSpace = 'pre-wrap';
+        div.style.boxShadow = '0 5px 15px rgba(0,0,0,0.3)';
+        div.innerHTML = '<strong>JS Error:</strong> ' + message + '<br>Location: ' + source + ':' + lineno + ':' + colno + '<br><pre style="margin-top:10px; font-size:11px;">' + (error && error.stack ? error.stack : '') + '</pre>';
+        document.body.appendChild(div);
+        return false;
+      };
+      window.addEventListener('unhandledrejection', function(event) {
+        const div = document.createElement('div');
+        div.style.position = 'fixed';
+        div.style.bottom = '0';
+        div.style.left = '0';
+        div.style.width = '100vw';
+        div.style.background = '#ff9500';
+        div.style.color = 'black';
+        div.style.padding = '15px';
+        div.style.zIndex = '999999';
+        div.style.fontFamily = 'monospace';
+        div.style.fontSize = '12px';
+        div.style.whiteSpace = 'pre-wrap';
+        div.style.boxShadow = '0 -5px 15px rgba(0,0,0,0.3)';
+        div.innerHTML = '<strong>Promise Rejection:</strong> ' + event.reason;
+        document.body.appendChild(div);
+      });
+    </script>
+  </head>
+  <body>
+    <!-- Background Three.js Canvas -->
+    <canvas id="three-canvas"></canvas>
+
+    <!-- Screen Vignette / Tint overlay -->
+    <div class="screen-overlay"></div>
+
+    <!-- UI Overlay (Fixed on screen, pointer-events: none) -->
+    <div class="ui-overlay">
+      <!-- Top Header Navigation -->
+      <header class="ui-interactive">
+        <a href="#" class="logo-container" style="text-decoration: none;">
+          <div class="logo">Semasa</div>
+          <div class="logo-sub">Villa</div>
+        </a>
+        <nav id="top-nav">
+          <a href="#hero" class="nav-link active" data-index="0">Entrance</a>
+          <a href="#living" class="nav-link" data-index="1">Pavilion</a>
+          <a href="#pool" class="nav-link" data-index="2">Pool</a>
+          <a href="#spa" class="nav-link" data-index="3">Spa</a>
+          <a href="#observatory" class="nav-link" data-index="4">Observatory</a>
+          <a href="#booking" class="nav-link" data-index="5">Reserve</a>
+        </nav>
+      </header>
+
+      <!-- Left-Side Journey Steps -->
+      <div class="journey-indicator ui-interactive">
+        <div class="journey-step active" data-index="0">
+          <div class="step-line"></div>
+          <div class="step-label">01 // Gate</div>
+        </div>
+        <div class="journey-step" data-index="1">
+          <div class="step-line"></div>
+          <div class="step-label">02 // Pavilion</div>
+        </div>
+        <div class="journey-step" data-index="2">
+          <div class="step-line"></div>
+          <div class="step-label">03 // Horizon</div>
+        </div>
+        <div class="journey-step" data-index="3">
+          <div class="step-line"></div>
+          <div class="step-label">04 // Springs</div>
+        </div>
+        <div class="journey-step" data-index="4">
+          <div class="step-line"></div>
+          <div class="step-label">05 // Zenith</div>
+        </div>
+        <div class="journey-step" data-index="5">
+          <div class="step-line"></div>
+          <div class="step-label">06 // Inquiry</div>
+        </div>
+      </div>
+
+      <!-- Bottom HUD Controls -->
+      <div class="footer-controls">
+        <div class="location-tag">
+          08°24'N 115°11'E &nbsp;//&nbsp; <span>Ethereal Highlands</span>
+        </div>
+        
+        <!-- Ambient Audio Control -->
+        <div class="audio-control ui-interactive" id="audio-toggle" title="Play Ambient Soundscape">
+          <span class="audio-label">Soundscape</span>
+          <div class="equalizer paused" id="equalizer-bars">
+            <div class="eq-bar"></div>
+            <div class="eq-bar"></div>
+            <div class="eq-bar"></div>
+            <div class="eq-bar"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll Container (Contains experiential sections) -->
+    <main id="scroll-container">
+      
+      <!-- Section 1: Hero / Entrance -->
+      <section id="hero" class="scroll-section active">
+        <div class="section-content">
+          <span class="section-tag">Welcome</span>
+          <h1 class="section-title">A Portal to Architectural Surrealism</h1>
+          <p class="section-desc">
+            Cross the threshold into a sanctuary carved from light, stone, and mist. Where the horizon yields to concrete form, and luxury becomes a state of pure presence.
+          </p>
+          <button class="cta-button ui-interactive" id="btn-begin">
+            Begin the Journey <span class="cta-arrow">→</span>
+          </button>
+        </div>
+        
+        <!-- Scroll indicator mouse anim -->
+        <div class="scroll-hint">
+          <span class="scroll-text">Scroll to explore</span>
+          <div class="scroll-mouse">
+            <div class="scroll-wheel"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Living Pavilion -->
+      <section id="living" class="scroll-section">
+        <div class="section-content">
+          <span class="section-tag">01 // The Living Space</span>
+          <h2 class="section-title">Suspended in Stillness</h2>
+          <p class="section-desc">
+            Wander through travertine structures floating above reflecting surfaces. The columns do not merely support; they frame the misty infinity, creating frames of quiet contemplation.
+          </p>
+          <p class="section-desc" style="font-size: 0.85rem; border-left: 2px solid var(--accent); padding-left: 1rem; font-style: italic;">
+            Tip: Hover over and click the pulsing light hotspots in the environment to uncover the physical details of this architectural fantasy.
+          </p>
+        </div>
+      </section>
+
+      <!-- Section 3: Sunset Deck / Infinity Pool -->
+      <section id="pool" class="scroll-section">
+        <div class="section-content">
+          <span class="section-tag">02 // The Infinity Deck</span>
+          <h2 class="section-title">Where Light Meets Liquid</h2>
+          <p class="section-desc">
+            Submerge into the heated waters of the Sunset Deck. Watch the geometry dissolve into gold as the sun sets behind stylized volcanic peaks, casting red gradients across the calm water ripples.
+          </p>
+        </div>
+      </section>
+
+      <!-- Section 4: Spa Oasis -->
+      <section id="spa" class="scroll-section">
+        <div class="section-content">
+          <span class="section-tag">03 // Subterranean Bathhouse</span>
+          <h2 class="section-title">Deep Mineral Replenishment</h2>
+          <p class="section-desc">
+            Descend into the volcanic basalt caverns. Steam rises from thermal spring waters heated by deep geological currents, illuminated only by soft golden architectural uplights.
+          </p>
+        </div>
+      </section>
+
+      <!-- Section 5: Master Observatory -->
+      <section id="observatory" class="scroll-section">
+        <div class="section-content">
+          <span class="section-tag">04 // The Master Observatory</span>
+          <h2 class="section-title">Float Amidst the Stars</h2>
+          <p class="section-desc">
+            Rest on a cantilevered obsidian platform extending over a 500-meter canyon. Above you, a seamless glass dome opens up to a celestial panorama, blending the bedroom directly into the cosmos.
+          </p>
+        </div>
+      </section>
+
+      <!-- Section 6: Booking Form -->
+      <section id="booking" class="scroll-section booking-section">
+        <div class="booking-card" id="booking-card-container">
+          <div class="booking-form-wrapper" id="booking-form-wrapper">
+            <span class="section-tag">Request Villa</span>
+            <h2>Bespoke Experience</h2>
+            <p>
+              Reservations are highly curated. Select your desired space to begin your journey towards physical presence.
+            </p>
+            
+            <form class="booking-form" id="booking-form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="sanctuary-type">Villa Space</label>
+                  <select id="sanctuary-type" required>
+                    <option value="pavilion">The Floating Pavilion Suite</option>
+                    <option value="pool">The Sunset Pool Deck Suite</option>
+                    <option value="spa">The Obsidian Spa Suite</option>
+                    <option value="observatory" selected>The Celestial Observatory</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="guests">Guests</label>
+                  <select id="guests">
+                    <option value="1">1 Guest</option>
+                    <option value="2" selected>2 Guests</option>
+                    <option value="4">4 Guests (Private Estate buyout)</option>
+                  </select>
+                </div>
+              </div>
+              
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="arrival">Arrival Date</label>
+                  <input type="date" id="arrival" required />
+                </div>
+                <div class="form-group">
+                  <label for="departure">Departure Date</label>
+                  <input type="date" id="departure" required />
+                </div>
+              </div>
+              
+              <button type="submit" class="booking-submit">Submit Reservation Inquiry</button>
+            </form>
+          </div>
+
+          <!-- Custom Booking Success Experience -->
+          <div class="booking-success" id="booking-success" style="display: none;">
+            <div class="success-icon">✦</div>
+            <span class="section-tag">Transmission Confirmed</span>
+            <h2>Villa Requested</h2>
+            <p class="success-desc">
+              Your inquiry has been successfully transmitted via secure channel. A dedicated Villa Curator will contact your private office within 24 hours.
+            </p>
+            <div class="success-summary">
+              <div class="summary-item">
+                <span class="summary-label">Space</span>
+                <span class="summary-value" id="summary-space">-</span>
+              </div>
+              <div class="summary-item">
+                <span class="summary-label">Guests</span>
+                <span class="summary-value" id="summary-guests">-</span>
+              </div>
+              <div class="summary-item">
+                <span class="summary-label">Arrival</span>
+                <span class="summary-value" id="summary-arrival">-</span>
+              </div>
+              <div class="summary-item">
+                <span class="summary-label">Departure</span>
+                <span class="summary-value" id="summary-departure">-</span>
+              </div>
+            </div>
+            <button class="cta-button ui-interactive" id="btn-success-close">
+              Explore Villa <span class="cta-arrow">→</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Dynamic Hotspot Information Modal -->
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="hotspot-modal" id="hotspot-modal">
+      <button class="modal-close" id="modal-close">&times;</button>
+      <span class="modal-tag" id="modal-tag">Detail</span>
+      <h3 class="modal-title" id="modal-title">Hotspot Detail</h3>
+      <p class="modal-desc" id="modal-desc">This is detailed information about the selected architectural element.</p>
+      <img class="modal-image" id="modal-image" src="" alt="Architectural Detail" style="display:none;" />
+    </div>
+
+    <!-- Audio Element for Ambient Soundscape (Local resource) -->
+    <audio id="ambient-audio" loop preload="auto">
+      <source src="/ambient.mp3" type="audio/mpeg">
+    </audio>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
